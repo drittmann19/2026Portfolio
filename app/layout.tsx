@@ -1,36 +1,26 @@
 import type { Metadata } from "next";
-import { Fraunces, Newsreader, Spline_Sans_Mono } from "next/font/google";
+import { DM_Sans, Gasoek_One } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Analytics } from "@vercel/analytics/next";
-import SiteNav from "@/components/SiteNav";
-import Rail from "@/components/Rail";
+import NavShell from "@/components/NavShell";
+import MobileNav from "@/components/MobileNav";
 import "./globals.css";
 
-const fraunces = Fraunces({
+const dmSans = DM_Sans({
   subsets: ["latin"],
-  weight: "variable",
-  style: ["normal", "italic"],
-  axes: ["opsz"],
-  variable: "--font-display",
+  weight: ["400", "500", "600", "700", "800", "900"],
+  variable: "--font-dm-sans",
   display: "swap",
 });
 
-const newsreader = Newsreader({
+const gasoekOne = Gasoek_One({
   subsets: ["latin"],
-  weight: "variable",
-  style: ["normal", "italic"],
-  axes: ["opsz"],
-  variable: "--font-body",
+  weight: ["400"],
+  variable: "--font-gasoek",
   display: "swap",
 });
 
-const splineSansMono = Spline_Sans_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-mono",
-  display: "swap",
-});
-
+// TODO: update to your actual domain before deploying
 const SITE_URL = "https://dameanrittmann.com";
 
 export const metadata: Metadata = {
@@ -57,11 +47,23 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${newsreader.variable} ${splineSansMono.variable}`}>
+    <html lang="en" className={`${dmSans.variable} ${gasoekOne.variable}`}>
 <body>
-        <SiteNav />
-        <Rail />
-        <main>{children}</main>
+        {/* Desktop side nav */}
+        <div className="hidden lg:block">
+          <NavShell />
+        </div>
+
+        {/* Mobile / tablet top nav */}
+        <MobileNav />
+
+        {/* Main content */}
+        <main className="lg:ml-[280px]">
+          <div className="px-4 tablet:px-12 pt-10 mx-auto" style={{ maxWidth: "1800px" }}>
+            {children}
+          </div>
+        </main>
+
         <Analytics />
       </body>
       <GoogleAnalytics gaId="G-DGN5P8HTDG" />
